@@ -1,0 +1,6 @@
+# Striker Cup — local-only ignores (fresh content per build)
+.DS_Store
+*.log
+node_modules/
+.bundle/
+dist/
