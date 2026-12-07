@@ -1,6 +1,8 @@
 # Striker Cup — 11v11 Soccer: 3 Modes, 12 Teams, 12 Stadiums
 
-[![make.fun](https://img.shields.io/badge/make.fun-bounty-2f7fe0)](https://make.fun)
+[![make.fun · best-soccer-game-20261207-1600](https://make.fun/badge/best-soccer-game-20261207-1600.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![rank](https://make.fun/badge/best-soccer-game-20261207-1600/Absaa00/best-soccer-game-20261207-1600/rank.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
+[![reward](https://make.fun/badge/best-soccer-game-20261207-1600/Absaa00/best-soccer-game-20261207-1600/reward.svg)](https://make.fun/bounty/best-soccer-game-20261207-1600?utm_source=github&utm_medium=readme&utm_campaign=best-soccer-game-20261207-1600)
 
 A complete 11v11 soccer game built for the [make.fun](https://make.fun)
 bounty **best-soccer-game-20261207-1600** — "Make the best soccer game".
