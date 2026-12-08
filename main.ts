@@ -3,7 +3,7 @@
 // through a small software canvas, then writes dossier.json with the kit SDK.
 // Fully deterministic: same bytes on every run. No network, no Date, no random
 // outside the seeded scenes.
-import { mkdirSync, writeFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, writeFileSync, existsSync } from 'node:fs';
 import { deflateSync } from 'node:zlib';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
@@ -221,24 +221,36 @@ const SHOTS: { n: number; name: string }[] = [
   { n: 4, name: '04-full-time.png' },
 ];
 
-mkdirSync(join(ROOT, 'screenshots'), { recursive: true });
+// The grader runs this program as `node /bot/main.ts` with cwd /, on a
+// read-only /bot, as user 65534, with MAKEFUN_OUTPUT_DIR=/output: every file
+// the entry hands in must be written under that directory (or under ROOT
+// when the variable is unset, e.g. a local run regenerating the committed
+// screenshots and dossier.json). Writing to ROOT in the grader fails with
+// EACCES and the run exits 1, so nothing is ever written to ROOT here when
+// an output directory is given.
+const OUT = process.env.MAKEFUN_OUTPUT_DIR || ROOT;
+if (OUT !== ROOT) {
+  cpSync(join(ROOT, 'game'), join(OUT, 'game'), { recursive: true });
+}
+
+mkdirSync(join(OUT, 'screenshots'), { recursive: true });
 for (const shot of SHOTS) {
   const { match, view } = shotScene(shot.n);
   const raster = new Raster(W, H);
   drawMatch(raster as unknown as CanvasRenderingContext2D, match, W, H, view);
   const png = encodePng(raster.buf, W, H);
-  const outPath = join(ROOT, 'screenshots', shot.name);
+  const outPath = join(OUT, 'screenshots', shot.name);
   writeFileSync(outPath, png);
   const hash = createHash('sha256').update(png).digest('hex');
   console.log(`${shot.name}: ${png.length} bytes sha256=${hash.slice(0, 16)}`);
 }
 
-const dossier = buildDossier(ROOT, {
+const dossier = buildDossier(OUT, {
   text_max_bytes: 163840,
   screenshots: { max: 4, max_bytes: 262144 },
   game_max_files: 993,
   game_max_bytes: 50331648,
 });
-writeFileSync(join(ROOT, 'dossier.json'), dossier);
+writeFileSync(join(OUT, 'dossier.json'), dossier);
 console.log(`dossier.json: ${dossier.length} bytes sha256=${createHash('sha256').update(dossier).digest('hex').slice(0, 16)}`);
-console.log(`game files present: ${existsSync(join(ROOT, 'game', 'index.html'))}`);
+console.log(`game files present: ${existsSync(join(OUT, 'game', 'index.html'))}`);
